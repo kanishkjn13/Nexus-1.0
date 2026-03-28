@@ -117,6 +117,39 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  @keyframes pulse-slow {
+
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.5;
+      transform: scale(1.05);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0) translateX(0);
+    }
+
+    33% {
+      transform: translateY(-30px) translateX(20px);
+    }
+
+    66% {
+      transform: translateY(20px) translateX(-15px);
+    }
+  }
+
+  --animate-pulse-slow: pulse-slow 8s ease-in-out infinite;
+  --animate-float: float 12s ease-in-out infinite;
 }
 
 @layer base {
@@ -178,4 +211,148 @@
     font-weight: var(--font-weight-normal);
     line-height: 1.5;
   }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Dashboard Card Grid — asymmetric named-area layout
+   Desktop  : 3 columns  (5fr · 4fr · 3fr)
+   Tablet   : 2 columns  (1fr · 1fr)
+   Mobile   : 1 column
+═══════════════════════════════════════════════════════════════════ */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 5fr 4fr 3fr;
+  grid-template-areas:
+    "studying  students   challenges"
+    "studying  students   goal"
+    "reinforce streak     invite";
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+/* Grid-area assignments */
+.dash-studying {
+  grid-area: studying;
+}
+
+.dash-students {
+  grid-area: students;
+}
+
+.dash-challenges {
+  grid-area: challenges;
+}
+
+.dash-goal {
+  grid-area: goal;
+}
+
+.dash-reinforce {
+  grid-area: reinforce;
+}
+
+.dash-streak {
+  grid-area: streak;
+}
+
+.dash-invite {
+  grid-area: invite;
+}
+
+/* Tablet ≤ 1024px — 2-column layout */
+@media (max-width: 1024px) {
+  .dash-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "studying   students"
+      "studying   challenges"
+      "reinforce  goal"
+      "reinforce  streak"
+      "invite     invite";
+  }
+}
+
+/* Mobile ≤ 640px — single column */
+@media (max-width: 640px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "studying"
+      "students"
+      "challenges"
+      "goal"
+      "reinforce"
+      "streak"
+      "invite";
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Global Smooth Scroll
+═══════════════════════════════════════════════════════════════════ */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Main Content Scroll Container
+   — fixed-height column, sidebar never moves
+   — iOS momentum scrolling
+═══════════════════════════════════════════════════════════════════ */
+.main-scroll {
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Custom Scrollbar — Webkit (Chrome, Safari, Edge)
+═══════════════════════════════════════════════════════════════════ */
+.main-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.main-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 8px;
+}
+
+.main-scroll::-webkit-scrollbar-thumb {
+  background: rgba(134, 79, 108, 0.25);
+  border-radius: 99px;
+}
+
+.main-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(134, 79, 108, 0.55);
+}
+
+/* Dark mode */
+.dark .main-scroll::-webkit-scrollbar-thumb {
+  background: rgba(223, 182, 178, 0.15);
+}
+
+.dark .main-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 182, 178, 0.35);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Custom Scrollbar — Firefox
+═══════════════════════════════════════════════════════════════════ */
+.main-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(134, 79, 108, 0.25) transparent;
+}
+
+.dark .main-scroll {
+  scrollbar-color: rgba(223, 182, 178, 0.15) transparent;
 }

@@ -1,216 +1,225 @@
-import { Trophy, Target, Zap, CheckCircle2, ChevronRight, MoreHorizontal, Gift, Link as LinkIcon } from 'lucide-react';
+import { Trophy, Zap, CheckCircle2, ChevronRight, MoreHorizontal, Gift, Link as LinkIcon, Target, Flame } from 'lucide-react';
+import { useState, useMemo } from 'react';
 
-const NeumorphicCard = ({ children, className = "" }) => (
-  <div className={`bg-white/40 dark:bg-[#2B124C]/40 backdrop-blur-xl rounded-[32px] border border-white/60 dark:border-white/10 shadow-sm dark:shadow-[8px_8px_16px_rgba(25,0,25,0.4),-4px_-4px_12px_rgba(82,43,91,0.2)] ${className}`}>
-    {children}
-  </div>
-);
+const INITIAL_STUDENTS = [
+  { name: 'Lily K.', level: 7, xp: 1645, img: 'https://i.pravatar.cc/150?img=5', rank: '🥇', top: true, color: 'from-amber-400 to-orange-500' },
+  { name: 'Umar M.', level: 6, xp: 1350, img: 'https://i.pravatar.cc/150?img=8', rank: '🥈', top: false, color: 'from-cyan-400 to-blue-500' },
+  { name: 'Priya S.', level: 6, xp: 1235, img: 'https://i.pravatar.cc/150?img=9', rank: '🥉', top: false, color: 'from-purple-400 to-pink-500' },
+];
 
-export function DashboardCards() {
+function Card({ children, className = '' }: { children: React.ReactNode, className?: string }) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-6 relative z-10 w-full">
+    <div className={`bg-white/40 dark:bg-[#2B124C]/40 backdrop-blur-xl rounded-[24px] border border-white/60 dark:border-white/10 shadow-sm transition-all hover:shadow-xl hover:translate-y-[-2px] duration-300 ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+function Label({ children }: { children: React.ReactNode }) {
+  return <span className="text-[11px] font-black text-gray-400 dark:text-[#DFB6B2]/50 uppercase tracking-widest leading-none">{children}</span>;
+}
+
+export function DashboardCards({ searchQuery = '' }) {
+  const [students] = useState(INITIAL_STUDENTS);
+
+  const filteredStudents = useMemo(() => {
+    return students.filter(s => s.name.toLowerCase().includes(searchQuery.toLowerCase()));
+  }, [students, searchQuery]);
+
+  return (
+    <div className="dash-grid mt-4 animate-in fade-in duration-700">
       
-      {/* Left Column (8 cols) */}
-      <div className="col-span-1 lg:col-span-8 flex flex-col gap-10">
-        
-        {/* Row 1: Goals & Streak */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {/* Your Goal Card */}
-          <NeumorphicCard className="p-8 flex flex-col justify-between min-h-[240px]">
-            <div className="flex justify-between items-start">
-              <div>
-                <h3 className="text-[14px] font-extrabold text-gray-400 dark:text-[#DFB6B2]/40 uppercase tracking-widest mb-3">Your Goal</h3>
-                <h2 className="text-[28px] font-black text-[#362A4A] dark:text-[#FBE4D8] leading-tight">Top 5%<br/>of Students</h2>
-              </div>
-              <div className="w-14 h-14 rounded-[18px] bg-white/60 dark:bg-[#2B124C]/60 border border-white/20 dark:border-white/5 shadow-sm flex items-center justify-center">
-                <Trophy className="w-6 h-6 text-purple-600 dark:text-[#DFB6B2]" />
-              </div>
-            </div>
-            
-            <div className="mt-8">
-              <div className="flex justify-between text-[#362A4A] dark:text-[#FBE4D8] text-[15px] font-extrabold mb-3">
-                <span className="text-gray-400 dark:text-[#DFB6B2]/50">Progress</span>
-                <span>72%</span>
-              </div>
-              <div className="w-full bg-gray-200 dark:bg-black/40 rounded-full h-[12px] p-[2px]">
-                <div className="bg-gradient-to-r from-[#DAB8FF] to-[#C9A0FF] dark:from-[#522B5B] dark:to-[#854F6C] h-full rounded-full w-[72%] relative flex items-center justify-end">
-                  <div className="w-[18px] h-[18px] bg-white dark:bg-[#FBE4D8] rounded-full shadow-md mr-[-4px]"></div>
-                </div>
-              </div>
-            </div>
-          </NeumorphicCard>
+      {/* ════════════════════════════════════════════════ */}
+      {/* [LARGE] Continue Studying — col left, 2 rows    */}
+      {/* ════════════════════════════════════════════════ */}
+      <Card className="dash-studying p-6 flex flex-col relative group">
+        <div className="absolute -right-20 -top-20 w-80 h-80 bg-cyan-400/10 dark:bg-cyan-500/10 rounded-full blur-3xl pointer-events-none group-hover:scale-110 transition-transform duration-700" />
+        <div className="flex justify-between items-center mb-5">
 
-          {/* Streak Card */}
-          <NeumorphicCard className="p-8 flex flex-col justify-between min-h-[240px]">
-            <div className="flex justify-between items-start">
-              <div>
-                <h3 className="text-[14px] font-extrabold text-gray-400 dark:text-[#DFB6B2]/40 uppercase tracking-widest mb-3">Streak</h3>
-                <div className="flex items-center gap-3">
-                  <span className="px-4 py-1.5 bg-purple-100 dark:bg-[#854F6C]/20 text-purple-600 dark:text-[#DFB6B2] rounded-full font-extrabold text-[15px] border border-purple-200 dark:border-[#854F6C]/30">+ 30 XP</span>
-                </div>
-                <p className="text-gray-500 dark:text-[#DFB6B2]/60 font-bold text-[16px] mt-3">You've got this!</p>
-              </div>
-              <div className="w-14 h-14 rounded-[18px] bg-white/60 dark:bg-[#2B124C]/60 border border-white/20 dark:border-white/5 shadow-sm flex items-center justify-center">
-                <Zap className="w-6 h-6 text-purple-600 dark:text-[#DFB6B2]" />
-              </div>
-            </div>
-            
-            <div className="flex justify-between items-center mt-6 w-full px-1">
-              {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, i) => {
-                const isMtoF = i >= 1 && i <= 5;
-                const isToday = i === 5;
-                return (
-                  <div key={i} className={`flex flex-col items-center gap-2 ${isMtoF ? '' : 'opacity-40'}`}>
-                    <div className={`w-9 h-9 rounded-full flex items-center justify-center font-bold text-[14px] transition-all
-                      ${isMtoF 
-                        ? (isToday ? 'bg-gradient-to-br from-[#DAB8FF] to-[#C9A0FF] dark:from-[#522B5B] dark:to-[#854F6C] text-white dark:text-[#FBE4D8] shadow-md transform scale-110 border-2 border-white dark:border-[#190019]' 
-                                   : 'bg-gray-100 dark:bg-[#190019] text-gray-400 dark:text-[#DFB6B2] border border-white dark:border-white/5')
-                        : 'bg-transparent text-gray-300 dark:text-[#DFB6B2]/60 font-semibold'}`
-                    }>
-                      {isMtoF && !isToday && <CheckCircle2 className="w-5 h-5 text-purple-400 dark:text-[#522B5B]" />}
-                      {(isToday || !isMtoF) && <span>{day}</span>}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </NeumorphicCard>
+          <Label>Continue Studying</Label>
+          <div className="flex -space-x-2">
+            {[1,2,3].map(i => <div key={i} className="w-6 h-6 rounded-full border-2 border-white dark:border-[#2B124C] bg-gray-200 dark:bg-gray-800 overflow-hidden"><img src={`https://i.pravatar.cc/50?img=${i+20}`} alt="user" /></div>)}
+          </div>
         </div>
 
-        {/* Row 2: Continue Studying & Review */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-          {/* Continue Studying */}
-          <NeumorphicCard className="p-8 relative overflow-hidden flex flex-col">
-            <div className="absolute -right-10 -top-10 w-48 h-48 bg-purple-200/30 dark:bg-[#522B5B]/30 rounded-full blur-2xl"></div>
-            <h3 className="text-[14px] font-extrabold text-gray-400 dark:text-[#DFB6B2]/40 uppercase tracking-widest mb-6">Continue Studying</h3>
-            
-            <div className="bg-white/60 dark:bg-[#190019]/60 backdrop-blur-sm rounded-[24px] p-6 border border-white dark:border-white/5 shadow-sm flex-1 flex flex-col justify-between">
-              <div className="flex gap-4 items-start mb-6">
-                <div className="w-14 h-14 bg-purple-100 dark:bg-[#2B124C] rounded-2xl flex items-center justify-center text-[26px] border border-white/20 dark:border-white/5">
-                  🧮
-                </div>
-                <div className="pt-1">
-                  <h4 className="text-[18px] font-black text-[#362A4A] dark:text-[#FBE4D8] leading-tight mb-1">Discrete<br/>Mathematics</h4>
-                  <p className="text-gray-400 dark:text-[#DFB6B2]/50 font-bold text-[13px] mt-2 tracking-wide uppercase">Earning 7 for Set Theory</p>
+        <div className="mt-2 flex-1 flex flex-col">
+          <div className="bg-gradient-to-br from-white/80 to-white/40 dark:from-[#190019]/80 dark:to-[#190019]/40 rounded-[20px] p-5 border border-white dark:border-white/5 shadow-inner flex flex-col gap-5 flex-1">
+            <div className="flex items-start gap-4">
+              <div className="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-xl flex items-center justify-center shadow-lg shadow-cyan-500/20 shrink-0">
+                <Zap className="w-7 h-7 text-white" />
+              </div>
+              <div className="pt-0.5">
+                <h4 className="text-[19px] font-black text-[#362A4A] dark:text-[#FBE4D8] leading-tight">Discrete Mathematics</h4>
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="px-2 py-0.5 bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 rounded-md text-[9px] font-black uppercase tracking-wider">Active</span>
+                  <p className="text-gray-400 dark:text-[#DFB6B2]/40 font-bold text-[10px] uppercase tracking-widest">Section 4: Set Theory</p>
                 </div>
               </div>
-              <button className="w-full bg-gradient-to-r from-[#DAB8FF] to-[#C9A0FF] dark:from-[#522B5B] dark:to-[#854F6C] text-[#362A4A] dark:text-[#FBE4D8] font-extrabold text-[15px] py-4 rounded-xl shadow-md hover:scale-[0.98] transition-all flex justify-center items-center gap-2">
-                Resume <ChevronRight className="w-4 h-4" />
-              </button>
             </div>
-          </NeumorphicCard>
 
-          {/* Review & Reinforce */}
-          <NeumorphicCard className="p-8">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-[14px] font-extrabold text-gray-400 dark:text-[#DFB6B2]/40 uppercase tracking-widest">Review & Reinforce</h3>
-              <button className="text-gray-400 dark:text-[#DFB6B2]/40 hover:text-purple-600 dark:hover:text-[#FBE4D8] font-extrabold text-[13px] uppercase tracking-wider transition-colors">View All</button>
-            </div>
-            
-            <div className="flex flex-col gap-3">
-              <div className="flex items-start gap-4 p-4 rounded-2xl hover:bg-black/5 dark:hover:bg-white/5 transition-all cursor-pointer border border-transparent hover:border-white/20 shadow-sm group">
-                <div className="mt-1">
-                   <CheckCircle2 className="w-6 h-6 text-gray-300 dark:text-[#DFB6B2]/20 group-hover:text-purple-500 transition-colors" />
-                </div>
-                <div className="flex-1">
-                  <h4 className="text-[15px] font-bold text-gray-400 dark:text-[#DFB6B2] opacity-40 line-through">Revise Chapter 5</h4>
-                  <p className="text-gray-300 dark:text-[#DFB6B2]/30 font-semibold text-[13px] mt-0.5">OS Theory 207</p>
-                </div>
+            <div className="mt-auto">
+              <div className="flex justify-between text-[12px] font-black mb-1.5">
+                <span className="text-gray-400 dark:text-[#DFB6B2]/50">Overall Progress</span>
+                <span className="text-cyan-500 dark:text-cyan-400 tracking-tighter">68%</span>
               </div>
+              <div className="w-full bg-gray-100 dark:bg-black/40 rounded-full h-[8px] p-[2px] shadow-inner">
+                <div className="bg-gradient-to-r from-cyan-400 to-blue-500 h-full rounded-full w-[68%] transition-all duration-1000 shadow-[0_0_12px_rgba(34,211,238,0.4)]" />
+              </div>
+            </div>
 
-              <div className="flex items-start gap-4 p-5 bg-white/80 dark:bg-[#190019]/80 rounded-2xl border border-white/40 dark:border-white/5 shadow-md dark:shadow-[4px_4px_16px_rgba(0,0,0,0.4)] cursor-pointer transform hover:-translate-y-1 transition-transform relative">
-                <div className="absolute left-0 top-0 bottom-0 w-1.5 rounded-l-2xl bg-purple-500 dark:bg-[#522B5B]"></div>
-                <div className="mt-1 pl-1">
-                   <div className="w-6 h-6 rounded-full border-[2.5px] border-purple-500 dark:border-[#522B5B] bg-white dark:bg-[#190019]"></div>
-                </div>
-                <div className="flex-1 relative">
-                  <h4 className="text-[16px] font-extrabold text-[#362A4A] dark:text-[#FBE4D8] mb-1">Practice Set: Math Puzzles</h4>
-                  <p className="text-gray-400 dark:text-[#DFB6B2]/60 font-semibold text-[13px] mb-4 tracking-wide">Discrete Math 301</p>
-                  <button className="bg-purple-100 dark:bg-[#2B124C] hover:bg-purple-200 dark:hover:bg-[#522B5B] text-purple-700 dark:text-[#FBE4D8] font-extrabold px-5 py-2.5 rounded-[10px] text-[13px] transition-colors border border-white/20 shadow-sm">
-                    Continue
-                  </button>
-                </div>
-              </div>
-            </div>
-          </NeumorphicCard>
+            <button className="w-full h-12 bg-gradient-to-r from-cyan-400 to-blue-500 text-white font-black text-[15px] rounded-xl shadow-lg shadow-cyan-500/20 hover:scale-[0.98] active:scale-[0.96] transition-all flex justify-center items-center gap-2 group/btn">
+              Resume Course <ChevronRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />
+            </button>
+          </div>
         </div>
-      </div>
 
-      {/* Right Column (4 cols) */}
-      <div className="col-span-1 lg:col-span-4 flex flex-col gap-10">
-        
-        {/* Today's Challenges */}
-        <NeumorphicCard className="p-8">
-           <h3 className="text-[14px] font-extrabold text-gray-400 dark:text-[#DFB6B2]/40 uppercase tracking-widest mb-6">Today's Challenges</h3>
-           
-           <div className="flex flex-col gap-5">
-             <div className="flex items-center justify-between p-4 bg-white/60 dark:bg-[#190019]/60 rounded-[20px] border border-white/20 dark:border-white/5 shadow-sm hover:scale-[1.02] transition-transform cursor-pointer">
-               <div className="w-12 h-12 rounded-[14px] bg-purple-50 dark:bg-[#2B124C] flex items-center justify-center text-2xl border border-white/20 dark:border-white/5">🧩</div>
-               <div className="flex-1 ml-4">
-                 <h4 className="font-extrabold text-[#362A4A] dark:text-[#FBE4D8] text-[15px]">Logic Puzzle</h4>
-                 <p className="text-purple-600 dark:text-[#DFB6B2] text-[13px] font-black tracking-wide">+ 20 XP</p>
+      </Card>
+
+      {/* ════════════════════════════════════════════════ */}
+      {/* [LARGE] Top Students — center col, 2 rows        */}
+      {/* ════════════════════════════════════════════════ */}
+      <Card className="dash-students p-6 flex flex-col">
+        <div className="flex justify-between items-center mb-5">
+          <Label>Global Leaderboard</Label>
+          <div className="flex items-center gap-2 px-3 py-1 bg-amber-100 dark:bg-amber-500/10 rounded-full border border-amber-200 dark:border-amber-500/20">
+            <Trophy className="w-3 h-3 text-amber-600 dark:text-amber-400" />
+            <span className="text-[10px] font-black text-amber-700 dark:text-amber-400 uppercase tracking-widest">Live</span>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          {filteredStudents.length > 0 ? filteredStudents.map((s, i) => (
+            <div key={i} className={`flex items-center gap-3.5 p-3 rounded-[18px] cursor-pointer transition-all border ${i === 0 ? 'bg-gradient-to-r from-amber-50 to-white dark:from-amber-500/5 dark:to-transparent border-amber-200/50 dark:border-amber-500/10 shadow-sm' : 'hover:bg-black/2 dark:hover:bg-white/5 border-transparent'}`}>
+              <span className={`text-[20px] w-6 text-center shrink-0 ${i === 0 ? 'drop-shadow-md' : 'opacity-40 grayscale'}`}>{s.rank}</span>
+              <div className="relative">
+                <img src={s.img} className={`w-10 h-10 rounded-full object-cover border-2 shadow-sm shrink-0 ${i === 0 ? 'border-amber-400' : 'border-white dark:border-[#2B124C]'}`} alt={s.name} />
+                {i === 0 && <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-amber-400 rounded-full flex items-center justify-center text-[7px] text-white font-black animate-bounce ring-2 ring-white dark:ring-[#190019]">🏆</span>}
+              </div>
+              <div className="flex-1 min-w-0">
+                <h4 className="font-black text-[#362A4A] dark:text-[#FBE4D8] text-[15px] truncate">{s.name}</h4>
+                <p className="text-gray-400 dark:text-[#DFB6B2]/50 text-[11px] font-bold">Lvl {s.level} · Master</p>
+              </div>
+              <div className="text-right shrink-0">
+                <span className={`font-black text-[15px] block ${i === 0 ? 'text-amber-600 dark:text-amber-400' : 'text-[#362A4A] dark:text-[#FBE4D8]'}`}>{s.xp.toLocaleString()}</span>
+                <span className="text-[9px] text-gray-400 dark:text-[#DFB6B2]/40 font-black tracking-widest uppercase">XP Points</span>
+              </div>
+            </div>
+          )) : <div className="p-10 text-center text-gray-400 font-bold italic opacity-30">No results...</div>}
+        </div>
+
+        <div className="mt-auto pt-5 border-t border-black/5 dark:border-white/5 flex flex-col gap-2.5">
+          {filteredStudents.map((s, i) => (
+            <div key={i} className="flex items-center gap-2.5 group/bar">
+              <span className="text-[10px] font-black text-gray-400 dark:text-[#DFB6B2]/40 w-9 shrink-0 uppercase">{s.name.split(' ')[0]}</span>
+              <div className="flex-1 h-1.5 bg-gray-100 dark:bg-black/40 rounded-full overflow-hidden shadow-inner">
+                <div className={`h-full bg-gradient-to-r ${s.color} rounded-full transition-all duration-1000 group-hover/bar:brightness-110`} style={{ width: `${(s.xp / students[0].xp) * 100}%` }} />
+              </div>
+              <span className={`text-[11px] font-black w-9 text-right shrink-0 ${i === 0 ? 'text-amber-500' : 'text-gray-400'}`}>{s.xp}</span>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+
+      {/* ════════════════════════════════════════════════ */}
+      {/* [SMALL] Today's Challenges — top-right          */}
+      {/* ════════════════════════════════════════════════ */}
+      <Card className="dash-challenges p-5 relative group">
+        <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-pink-400/10 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
+        <div className="flex justify-between items-center mb-4">
+          <Label>Today's Challenges</Label>
+          <span className="text-[9px] font-black text-pink-500 dark:text-pink-400 items-center flex gap-1 animate-pulse">
+            <Flame className="w-2.5 h-2.5" /> HOT
+          </span>
+        </div>
+        <div className="flex flex-col gap-2.5">
+          {[
+            { emoji: '🧩', name: 'Logic Puzzle', xp: '+20 XP', color: 'text-purple-500', bg: 'bg-purple-100 dark:bg-purple-500/10' },
+            { emoji: '⏱️', name: 'Quick Quiz', xp: '+10 XP', color: 'text-pink-500', bg: 'bg-pink-100 dark:bg-pink-500/10' },
+            { emoji: '✅', name: 'Daily Goal', xp: '+10 XP', done: true }
+          ].map((c, i) => (
+            <div key={i} className={`flex items-center gap-2.5 p-3 rounded-[14px] transition-all cursor-pointer ${c.done ? 'opacity-40 grayscale bg-gray-100/50 dark:bg-black/20' : 'bg-white/70 dark:bg-[#190019]/60 border border-white/80 dark:border-white/5 shadow-sm hover:scale-[1.03] hover:shadow-md'}`}>
+               <div className={`w-8 h-8 rounded-[11px] flex items-center justify-center text-lg border border-white/20 dark:border-white/5 shrink-0 ${c.bg || 'bg-gray-100 dark:bg-gray-800'}`}>{c.emoji}</div>
+               <div className="flex-1 min-w-0">
+                 <h4 className={`font-black text-[13px] text-[#362A4A] dark:text-[#FBE4D8] truncate ${c.done ? 'line-through' : ''}`}>{c.name}</h4>
+                 <p className={`${c.color || 'text-gray-400'} text-[11px] font-black`}>{c.xp}</p>
                </div>
-             </div>
+            </div>
+          ))}
+        </div>
+      </Card>
 
-             <div className="flex items-center justify-between p-4 bg-white/60 dark:bg-[#190019]/60 rounded-[20px] border border-white/20 dark:border-white/5 shadow-sm hover:scale-[1.02] transition-transform cursor-pointer">
-               <div className="w-12 h-12 rounded-[14px] bg-purple-50 dark:bg-[#2B124C] flex items-center justify-center text-2xl border border-white/20 dark:border-white/5">⏱️</div>
-               <div className="flex-1 ml-4">
-                 <h4 className="font-extrabold text-[#362A4A] dark:text-[#FBE4D8] text-[15px]">Quick Quiz</h4>
-                 <p className="text-purple-600 dark:text-[#DFB6B2] text-[13px] font-black tracking-wide">+ 10 XP</p>
-               </div>
-             </div>
-           </div>
-        </ NeumorphicCard>
 
-        {/* Top Students */}
-        <NeumorphicCard className="p-8">
-           <div className="flex justify-between items-center mb-6">
-             <h3 className="text-[14px] font-extrabold text-gray-400 dark:text-[#DFB6B2]/40 uppercase tracking-widest">Top Students</h3>
-             <button className="text-gray-400 dark:text-[#DFB6B2]/40 hover:text-[#362A4A] dark:hover:text-[#FBE4D8] transition-colors"><MoreHorizontal className="w-5 h-5"/></button>
-           </div>
-           
-           <div className="flex flex-col gap-4">
-             {[
-               { name: 'Lily K.', level: 7, xp: 1645, img: 'https://i.pravatar.cc/150?img=5', rank: '🥇' },
-               { name: 'Umar M.', level: 6, xp: 1350, img: 'https://i.pravatar.cc/150?img=8', rank: '🥈' },
-               { name: 'Priya S.', level: 6, xp: 1235, img: 'https://i.pravatar.cc/150?img=9', rank: '🥉' },
-             ].map((student, i) => (
-               <div key={i} className={`flex items-center gap-4 p-4 rounded-[20px] ${i === 0 ? 'bg-purple-50 dark:bg-[#190019]/80 shadow-md border border-white/20 dark:border-white/5' : 'bg-transparent border border-transparent'} transition-all cursor-pointer`}>
-                  <span className="text-[20px] w-6 text-center">{student.rank}</span>
-                  <img src={student.img} className="w-[42px] h-[42px] rounded-full object-cover border-2 border-white dark:border-[#2B124C] shadow-sm" alt={student.name} />
-                  <div className="flex-1">
-                    <h4 className="font-extrabold text-[#362A4A] dark:text-[#FBE4D8] text-[15px]">{student.name}</h4>
-                    <p className="text-gray-400 dark:text-[#DFB6B2]/50 text-[12px] font-bold tracking-wide">Level {student.level}</p>
-                  </div>
-                  <div className="text-right">
-                     <span className="font-black text-[#362A4A] dark:text-[#FBE4D8] text-[15px] block">{student.xp}</span>
-                     <span className="text-[11px] text-gray-400 dark:text-[#DFB6B2]/40 font-extrabold tracking-widest uppercase">XP</span>
-                  </div>
-               </div>
-             ))}
-           </div>
-        </NeumorphicCard>
+      {/* ════════════════════════════════════════════════ */}
+      {/* [SMALL] Your Goal — mid-right                   */}
+      {/* ════════════════════════════════════════════════ */}
+      <Card className="dash-goal p-6 group">
+        <div className="absolute -left-10 -top-10 w-40 h-40 bg-amber-400/10 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-700" />
+        <div className="flex justify-between items-start mb-5 leading-none">
+          <div><Label>Current Rank</Label><h2 className="text-[28px] font-black text-[#362A4A] dark:text-[#FBE4D8] leading-tight mt-3">Top 5%<br /><span className="text-amber-500 dark:text-amber-400">Elite</span></h2></div>
+          <div className="w-14 h-14 rounded-[18px] bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg shadow-amber-500/20 flex items-center justify-center shrink-0 hover:rotate-12 transition-transform"><Trophy className="w-7 h-7 text-white" /></div>
+        </div>
+        <div className="mt-4">
+          <div className="flex justify-between text-[13px] font-black mb-2"><span className="text-gray-400 dark:text-[#DFB6B2]/50">XP Goal Progress</span><span className="text-amber-500 font-black">72%</span></div>
+          <div className="w-full bg-gray-100 dark:bg-black/40 rounded-full h-[12px] p-[2.5px] shadow-inner"><div className="bg-gradient-to-r from-amber-400 to-orange-500 h-full rounded-full w-[72%] relative flex items-center justify-end shadow-[0_0_10px_rgba(251,191,36,0.3)]"><div className="w-4 h-4 bg-white dark:bg-[#FBE4D8] rounded-full shadow-md mr-[-2px] shrink-0" /></div></div>
+          <p className="text-[11px] text-center font-bold text-gray-400 dark:text-[#DFB6B2]/30 mt-3 uppercase tracking-widest">Next Rank: <span className="text-gray-600 dark:text-[#FBE4D8]">Legend</span></p>
+        </div>
+      </Card>
 
-        {/* Invite Friends Card */}
-        <NeumorphicCard className="p-8 bg-gradient-to-br from-purple-100/40 dark:from-[#190019]/40 to-purple-200/40 dark:to-[#522B5B]/40 flex-1 flex flex-col justify-center items-center text-center relative overflow-hidden">
-           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_#854F6C_1px,_transparent_1.5px)]" style={{backgroundSize: '16px 16px'}}></div>
-           <div className="w-16 h-16 rounded-full bg-white dark:bg-[#190019] shadow-lg flex items-center justify-center mb-5 relative z-10 border border-white/20 dark:border-white/5">
-             <Gift className="w-8 h-8 text-purple-600 dark:text-[#854F6C]" />
-           </div>
-           <h3 className="text-[18px] font-black text-[#362A4A] dark:text-[#FBE4D8] mb-2 relative z-10">Invite Friends</h3>
-           <p className="text-gray-500 dark:text-[#DFB6B2]/60 font-semibold text-[14px] leading-relaxed mb-6 px-4 relative z-10">
-             Earn <span className="text-purple-600 dark:text-[#FBE4D8] font-black">+50 XP</span> for every friend who joins!
-           </p>
-           <div className="flex w-full items-center bg-white/60 dark:bg-black/40 backdrop-blur-md rounded-full p-1.5 border border-white/40 dark:border-white/5 shadow-sm relative z-10 font-bold">
-             <div className="pl-4 pr-2 py-2 truncate flex-1 text-left text-[13px] text-gray-400 dark:text-[#DFB6B2]/50 select-all">
-               nexus.edu/i/emma
-             </div>
-             <button className="bg-purple-500 dark:bg-[#522B5B] text-white dark:text-[#FBE4D8] p-2.5 rounded-full shadow-md">
-               <LinkIcon className="w-4 h-4" />
-             </button>
-           </div>
-        </NeumorphicCard>
-      </div>
+      {/* ════════════════════════════════════════════════ */}
+      {/* [MEDIUM] Review & Reinforce — bottom-left        */}
+      {/* ════════════════════════════════════════════════ */}
+      <Card className="dash-reinforce p-7">
+        <div className="flex justify-between items-center mb-6"><Label>Task Management</Label><button className="px-4 py-1.5 rounded-full bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 font-black text-[12px] uppercase tracking-wider transition-all hover:bg-purple-100">All Tasks</button></div>
+        <div className="flex flex-col gap-3">
+          <div className="flex items-center gap-4 p-4 rounded-2xl border border-transparent hover:bg-black/2 cursor-pointer transition-all opacity-40"><CheckCircle2 className="w-5 h-5 text-gray-300 shrink-0" /><div className="flex-1 min-w-0"><h4 className="text-[15px] font-bold text-gray-400 line-through truncate">Revise Chapter 5</h4><p className="text-gray-300 font-semibold text-[12px]">OS Theory 207</p></div></div>
+          <div className="flex items-center gap-5 p-6 bg-white/80 dark:bg-[#190019]/80 rounded-[24px] border border-white dark:border-white/5 shadow-sm cursor-pointer hover:shadow-md transition-shadow relative overflow-hidden group/item">
+            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-gradient-to-b from-purple-500 to-pink-500" />
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center text-white shrink-0 shadow-lg shadow-purple-500/20 group-hover/item:scale-105 transition-transform"><Target className="w-6 h-6" /></div>
+            <div className="flex-1 min-w-0">
+              <h4 className="text-[17px] font-black text-[#362A4A] dark:text-[#FBE4D8] leading-tight">Practice: Math Puzzles</h4>
+              <p className="text-gray-400 dark:text-[#DFB6B2]/40 font-bold text-[12px] mb-4 uppercase tracking-widest">3 Topics Left</p>
+              <button className="bg-purple-600 dark:bg-purple-600 text-white font-black px-6 py-2.5 rounded-xl text-[13px] hover:bg-purple-700 transition-colors shadow-lg shadow-purple-600/20">Resume Now</button>
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      {/* ════════════════════════════════════════════════ */}
+      {/* [SMALL] Streak — bottom-center                  */}
+      {/* ════════════════════════════════════════════════ */}
+      <Card className="dash-streak p-6 group">
+        <div className="flex justify-between items-start mb-6">
+          <div><Label>Active Streak</Label><div className="flex items-center gap-2 mt-3"><span className="px-3 py-1 bg-orange-100 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 rounded-full font-black text-[12px] border border-orange-200 uppercase tracking-widest">7 Days On Fire</span></div></div>
+          <div className="w-12 h-12 rounded-[16px] bg-gradient-to-br from-orange-400 to-red-500 shadow-lg shadow-orange-500/20 flex items-center justify-center shrink-0 group-hover:animate-bounce"><Flame className="w-6 h-6 text-white" /></div>
+        </div>
+        <div className="flex justify-around items-center gap-1 px-1">
+          {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, i) => (
+            <div key={i} className="flex flex-col items-center gap-2">
+              <span className="text-[9px] font-black text-gray-400 dark:text-gray-600 uppercase">{day}</span>
+              <div className={`w-9 h-9 rounded-xl flex items-center justify-center font-black text-[14px] transition-all ${i <= 5 ? (i === 5 ? 'bg-gradient-to-br from-orange-400 to-red-500 text-white shadow-xl scale-110 ring-2 ring-white dark:ring-[#190019]' : 'bg-orange-100 dark:bg-orange-500/10 text-orange-500') : 'bg-gray-100 dark:bg-gray-800 text-gray-300 dark:text-gray-700'}`}>
+                {i < 5 ? <CheckCircle2 className="w-4 h-4" /> : day}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Card>
+
+      {/* ════════════════════════════════════════════════ */}
+      {/* [SMALL] Invite Friends — bottom-right           */}
+      {/* ════════════════════════════════════════════════ */}
+      <Card className="dash-invite p-5 flex flex-col items-center text-center relative overflow-hidden group">
+        <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/5 to-purple-500/5 pointer-events-none" />
+        <div className="w-14 h-14 rounded-[18px] bg-gradient-to-br from-cyan-400 to-indigo-500 shadow-xl shadow-cyan-500/20 flex items-center justify-center mb-4 relative z-10 group-hover:rotate-6 transition-transform"><Gift className="w-6 h-6 text-white" /></div>
+        <h3 className="text-[17px] font-black text-[#362A4A] dark:text-[#FBE4D8] mb-1 relative z-10">Expand Network</h3>
+        <p className="text-gray-500 dark:text-[#DFB6B2]/50 font-bold text-[12px] leading-relaxed mb-5 relative z-10">Invite a friend and earn <span className="text-cyan-600 dark:text-cyan-400 font-black">+100 Points</span> each!</p>
+        <div className="flex w-full items-center bg-white/60 dark:bg-black/40 backdrop-blur-md rounded-xl p-1 border border-white dark:border-white/10 relative z-10">
+          <div className="pl-3 pr-2 py-1.5 truncate flex-1 text-left text-[11px] text-gray-500 dark:text-[#DFB6B2]/40 font-black tracking-wide">Proofly.edu/Invite</div>
+          <button className="bg-gradient-to-r from-cyan-500 to-blue-600 text-white p-2.5 rounded-lg shadow-lg hover:shadow-cyan-500/30 transition-all active:scale-90"><LinkIcon className="w-3.5 h-3.5" /></button>
+        </div>
+      </Card>
+
+      
     </div>
   );
 }
